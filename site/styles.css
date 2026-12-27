@@ -249,6 +249,37 @@ h3 {
   color: var(--studio-muted);
   padding: 10px 6px 4px;
 }
+.photo-card {
+  margin: 0;
+  width: min(100%, 340px);
+  background: var(--studio-ground);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+}
+.photo-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+.photo-card figcaption {
+  text-align: center;
+  font-size: var(--step-small);
+  color: var(--studio-muted);
+  padding: 12px 10px;
+}
+.split-photo-inner {
+  padding: 0;
+  overflow: hidden;
+}
+.photo-stage {
+  width: 100%;
+  border-radius: var(--radius-panel);
+}
+.photo-stage img {
+  transition: opacity 280ms ease;
+}
+.photo-stage img.fading { opacity: 0.25; }
 
 /* Scroll-Linked Zoom-Out Three-Phone Triptych */
 .zoom-stage {
@@ -294,13 +325,13 @@ h3 {
   padding-block: 20px;
 }
 .phone-center {
-  width: min(100%, 260px);
+  width: min(100%, 330px);
   transform-origin: center center;
   will-change: transform;
   z-index: 2;
 }
 .phone-side {
-  width: min(100%, 235px);
+  width: min(100%, 280px);
   will-change: transform, opacity;
 }
 
