@@ -23,12 +23,6 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
-import org.vosk.Model;
-import org.vosk.Recognizer;
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.BooleanSupplier;
@@ -44,7 +38,7 @@ public class ReleaseAndVoiceTest {
         for(String name:new String[]{"scripts","reader","recordings","updates"}) saved.put(name,new HashMap<>(context.getSharedPreferences(name,0).getAll()));
         context.stopService(new Intent(context,PrompterService.class));
         UpdateChecker.prefs(context).edit().clear().putBoolean("introSeen",true).putLong("checked",System.currentTimeMillis()).commit();
-        context.getSharedPreferences("reader",0).edit().putBoolean("voiceFollow",false).putBoolean("countdown",false).commit();
+        context.getSharedPreferences("reader",0).edit().putBoolean("countdown",false).commit();
     }
     @After public void restore() {
         context.getSystemService(NotificationManager.class).cancel(12001);
@@ -113,71 +107,6 @@ public class ReleaseAndVoiceTest {
                 assertEquals(android.view.View.VISIBLE,activity.findViewById(R.id.download_update).getVisibility());
             });
         }
-    }
-    @Test public void bundledModelRecognizesRealEnglishAudioOffline() throws Exception {
-        byte[] wav;
-        try(InputStream source=InstrumentationRegistry.getInstrumentation().getContext().getAssets().open("vosk-test.wav"); ByteArrayOutputStream bytes=new ByteArrayOutputStream()) {
-            byte[] buffer=new byte[4096]; int n; while((n=source.read(buffer))!=-1) bytes.write(buffer,0,n); wav=bytes.toByteArray();
-        }
-        ByteBuffer header=ByteBuffer.wrap(wav).order(ByteOrder.LITTLE_ENDIAN);
-        int start=12, size=0;
-        while(start+8<=wav.length) {
-            size=header.getInt(start+4);
-            if(wav[start]=='d' && wav[start+1]=='a' && wav[start+2]=='t' && wav[start+3]=='a') { start+=8; break; }
-            start+=8+size+(size&1);
-        }
-        assertTrue(size>0 && start+size<=wav.length);
-        StringBuilder spoken=new StringBuilder();
-        ScriptMatcher match=new ScriptMatcher("one zero zero zero one nine oh two i no zero one eight zero three");
-        try(Model model=new Model(OfflineVoice.modelPath(context)); Recognizer recognizer=new Recognizer(model,16000)) {
-            for(int pos=start;pos<start+size;pos+=3200) {
-                int count=Math.min(3200,start+size-pos);
-                byte[] pcm=java.util.Arrays.copyOfRange(wav,pos,pos+count);
-                boolean complete=recognizer.acceptWaveForm(pcm,count);
-                JSONObject result=new JSONObject(complete?recognizer.getResult():recognizer.getPartialResult());
-                String text=result.optString(complete?"text":"partial","");
-                match.accept(text); if(complete) spoken.append(text).append(' ');
-            }
-            String last=new JSONObject(recognizer.getFinalResult()).optString("text",""); spoken.append(last); match.accept(last);
-        }
-        assertTrue(spoken.toString(),spoken.toString().contains("one zero zero zero one"));
-        assertTrue(spoken.toString(),spoken.toString().contains("eight zero three"));
-        assertTrue("Recognized words did not advance the script",match.wordPosition()>=12);
-    }
-    @Test public void voiceAndCameraCaptureCoexistAndPauseDoesNotStopVideo() throws Exception {
-        allow(Manifest.permission.CAMERA); allow(Manifest.permission.RECORD_AUDIO); allow(Manifest.permission.POST_NOTIFICATIONS);
-        context.getSharedPreferences("reader",0).edit().putBoolean("voiceFollow",true).commit();
-        context.getSharedPreferences("recordings",0).edit().remove("last").commit();
-        new ScriptStore(context).create("Voice fixture","One clear thought. Look toward the lens. Read slowly and take your time while the camera continues recording.");
-        UpdateChecker.storeResponse(context,release("99.0.0").toString());
-        UpdateChecker.prefs(context).edit().putBoolean("alerts",true).commit();
-        AudioManager audio=context.getSystemService(AudioManager.class);
-        try(ActivityScenario<CameraActivity> screen=ActivityScenario.launch(CameraActivity.class)) {
-            waitFor(() -> { boolean[] enabled={false}; screen.onActivity(a -> enabled[0]=a.findViewById(R.id.camera_record).isEnabled()); return enabled[0]; },45000);
-            UpdateChecker.notifyIfAvailable(context); assertFalse(UpdateChecker.prefs(context).contains("notified"));
-            screen.onActivity(a -> a.findViewById(R.id.camera_record).performClick());
-            waitFor(() -> audio.getActiveRecordingConfigurations().size()>=2,20000);
-            if(Build.VERSION.SDK_INT>=29) assertTrue("A microphone client was silenced",audio.getActiveRecordingConfigurations().stream().noneMatch(c -> c.isClientSilenced()));
-            SystemClock.sleep(4000);
-            screen.onActivity(a -> {
-                assertEquals(a.getString(R.string.camera_stop),((Button)a.findViewById(R.id.camera_record)).getText().toString());
-                assertEquals(a.getString(R.string.camera_pause),((Button)a.findViewById(R.id.camera_script_play)).getText().toString());
-                a.findViewById(R.id.camera_script_play).performClick();
-            });
-            waitFor(() -> audio.getActiveRecordingConfigurations().size()==1,7000);
-            screen.onActivity(a -> {
-                assertEquals(a.getString(R.string.camera_stop),((Button)a.findViewById(R.id.camera_record)).getText().toString());
-                a.findViewById(R.id.camera_record).performClick();
-            });
-            waitFor(() -> context.getSharedPreferences("recordings",0).contains("last"),25000);
-            recording=Uri.parse(context.getSharedPreferences("recordings",0).getString("last",""));
-            try(MediaMetadataRetriever metadata=new MediaMetadataRetriever()) {
-                metadata.setDataSource(context,recording);
-                assertEquals("yes",metadata.extractMetadata(MediaMetadataRetriever.METADATA_KEY_HAS_AUDIO));
-                assertEquals("yes",metadata.extractMetadata(MediaMetadataRetriever.METADATA_KEY_HAS_VIDEO));
-            }
-        }
-        waitFor(() -> audio.getActiveRecordingConfigurations().isEmpty(),7000);
     }
     private void allow(String permission) {
         if(!Manifest.permission.POST_NOTIFICATIONS.equals(permission) || Build.VERSION.SDK_INT>=33)

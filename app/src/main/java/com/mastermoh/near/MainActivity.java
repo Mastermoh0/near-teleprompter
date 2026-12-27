@@ -113,6 +113,9 @@ public final class MainActivity extends AppCompatActivity {
             return true;
         });
         findViewById(R.id.library).setOnClickListener(this::showLibrary);
+        findViewById(R.id.script_takes).setOnClickListener(v -> startActivity(new Intent(this, ReviewActivity.class)
+                .putExtra(ReviewActivity.EXTRA_SCRIPT_ID, script.id)
+                .putExtra(ReviewActivity.EXTRA_SCRIPT_TITLE, script.title)));
         findViewById(R.id.updates_banner).setOnClickListener(v -> startActivity(new Intent(this,UpdatesActivity.class)));
         findViewById(R.id.launch).setOnClickListener(view -> launchReader());
         findViewById(R.id.record_in_near).setOnClickListener(view -> {
@@ -144,6 +147,12 @@ public final class MainActivity extends AppCompatActivity {
         MaterialSwitch countdown = findViewById(R.id.countdown);
         countdown.setChecked(settings.countdown());
         countdown.setOnCheckedChangeListener((button, checked) -> settings.countdown(checked));
+        MaterialSwitch eyeLine = findViewById(R.id.eye_line_switch);
+        eyeLine.setChecked(settings.eyeLine());
+        eyeLine.setOnCheckedChangeListener((button, checked) -> { settings.eyeLine(checked); updatePreview(); });
+        MaterialSwitch mirror = findViewById(R.id.mirror_switch);
+        mirror.setChecked(settings.mirror());
+        mirror.setOnCheckedChangeListener((button, checked) -> { settings.mirror(checked); updatePreview(); });
         TextWatcher watcher = new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
@@ -167,13 +176,22 @@ public final class MainActivity extends AppCompatActivity {
     }
     private void updatePreview() {
         int words = ScrollSession.wordCount(script.body);
-        int seconds = (int) Math.ceil(words * 60.0 / settings.pace());
-        stats.setText(String.format(Locale.getDefault(), "%d words · about %d:%02d at this pace", words, seconds / 60, seconds % 60));
+        int sectionCount = ScriptSections.parse(script.body).size();
+        String duration = ScriptSections.formatDuration(words, settings.pace());
+        stats.setText(sectionCount > 0
+                ? String.format(Locale.getDefault(), "%d words · ~%s · %d sections", words, duration, sectionCount)
+                : String.format(Locale.getDefault(), "%d words · ~%s at this pace", words, duration));
         ((TextView) findViewById(R.id.size_value)).setText(String.format(Locale.getDefault(), "%d", settings.textSize()));
         ((TextView) findViewById(R.id.speed_value)).setText(String.format(Locale.getDefault(), "%d wpm", settings.pace()));
         preview.setScript(script.body, settings.textSize());
+        preview.setEyeLineBand(settings.eyeLine());
+        preview.setMirrored(settings.mirror());
         preview.setMeasurePercent(settings.width() == 0 ? 65 : settings.width() == 1 ? 82 : 100);
         preview.setOffset(0);
+        int takesCount = new TakeStore(this).countForScript(script.id);
+        MaterialButton takesBtn = findViewById(R.id.script_takes);
+        takesBtn.setVisibility(takesCount > 0 ? View.VISIBLE : View.GONE);
+        if (takesCount > 0) takesBtn.setText(getString(R.string.takes_button, takesCount));
     }
     private void showLibrary(View anchor) {
         store.save();
@@ -319,6 +337,8 @@ public final class MainActivity extends AppCompatActivity {
             loading = true;
             ((Slider) findViewById(R.id.text_size)).setValue(settings.textSize());
             ((Slider) findViewById(R.id.pace)).setValue(settings.pace());
+            ((MaterialSwitch) findViewById(R.id.eye_line_switch)).setChecked(settings.eyeLine());
+            ((MaterialSwitch) findViewById(R.id.mirror_switch)).setChecked(settings.mirror());
             loading = false;
             updateReaderState();
             refreshUpdates();

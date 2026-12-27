@@ -1,10 +1,10 @@
 # Near · Offline Android teleprompter
 
-Read a script close to the front camera while recording directly in Near or with your existing camera app. Near is a native Java Android app with local scripts, a translucent camera reader, fixed-speed scrolling, and offline English voice-follow in its built-in camera. Reading, recording, and speech recognition work offline; checking for updates uses the internet.
+Read a script close to the front camera while recording directly in Near’s studio camera or floating over your existing camera app. Near is a native Java Android app with a warm Material 3 workspace, local scripts, takes grouped per script, camera-level framing and exposure controls, and a translucent movable reader. Prompting and recording work completely offline; optional release checks use the internet.
 
 **[Download the Android APK](https://github.com/Mastermoh0/near-teleprompter/releases/latest)** · **[Full build tutorial](TUTORIAL.md)** · **[Narration script](docs/tutorial-voiceover.txt)**
 
-The main device target is Pixel 7 Pro. Android 8.0+ is the intended baseline. Verification uses an Android emulator; actual Pixel camera, microphone, speech accuracy, and long-take behavior still need a real-phone test. Fixed pace remains available when speech recognition loses your place.
+The main device target is Pixel 7 Pro. Android 8.0+ is the intended baseline. Verification uses an Android emulator; actual Pixel camera, microphone, 4K/60fps combinations, and Bluetooth remote keycodes still need a real-phone test.
 
 <p>
   <img src="docs/images/editor.png" width="240" alt="Near script editor in light mode" />
@@ -16,13 +16,18 @@ Screenshots are native Android emulator renders. The camera scene is synthetic a
 
 ## Install without building
 
-Open a script and tap **Record in Near**, allow camera and microphone access, then press Record. The countdown starts the take and the reader. Pause script pauses only the words; Stop recording saves the take. The camera toolbar changes lens and supported quality before a take; reader settings adjust text size, pace, and independent background/text opacity. Drag the reader header to move it. Review last take plays the saved video and offers Share video. Leaving the camera or rotating the phone during a take stops and saves it.
+Open a script and tap **Record in Near**, allow camera and microphone access, then press **Record**. The countdown starts the take and the reader. **Pause script** pauses only the words; **Stop recording** saves the take; **Quick retake** discards the current take, rewinds to the top or selected section, and restarts the countdown. Tap the preview to focus, long-press (or tap **Lock**) for AE/AF lock, and adjust exposure with the EV slider. Use the toolbar and Studio settings for rule-of-thirds grid, 9:16/16:9 safe zones, horizon level, front soft fill-light, 4K/1080p/720p quality, 60fps, video stabilization, and `0.7x`/`1x`/`2x` zoom pills. Volume Up / Play toggles scrolling; Volume Down / Shutter starts or stops recording.
 
-For **offline voice-follow**, open Reader settings in the camera and turn on **Voice follow · English** before a take. Wait for the bundled model to prepare. Record starts filming and listening; Follow voice also lets you rehearse without recording. Matching spoken words move the reader; silence holds its position. Pause script stops listening while video continues. Swipe to reposition, then resume. Turn voice-follow off for fixed pace; the pace slider controls that mode. Voice-follow is available in Near's camera, while the external floating mode uses fixed pace.
+**What’s new in Near 2.0.0:**
+- **Removed offline voice-follow (Vosk):** Drops the APK size from ~90 MB down to ~9.6 MB and keeps microphone handling clean and fast.
+- **Warm Material 3 redesign:** Warm linen/stone light mode, warm obsidian dark mode, flat tonal cards, and an upgraded studio viewfinder.
+- **Camera-level studio controls:** Tap-to-focus, AE/AF lock, exposure slider, rule-of-thirds grid, 9:16 & 16:9 safe zones, horizon level, live audio meter, 4K/60fps/stabilization options, zoom presets, and front soft fill-light.
+- **Smarter filming workflow:** Quick retake, **Takes per script** (replay, ★ star, delete, share), `# Heading` / `[Cue]` section jump, volume/Bluetooth remote control, eye-line focus band, and mirror mode for glass teleprompter rigs.
+- **Floating overlay preserved:** **Open over camera** still floats the reader over Pixel Camera or any camera app (now with eye-line band and mirror mode support).
 
 For **update alerts**, tap Get update alerts in the editor or choose **Updates** from its menu. Turn on Update notifications and allow Android notifications. Background alerts are off until you opt in. Near checks your official GitHub release roughly daily while online, with Android controlling the actual timing. The editor also checks at most daily and shows an available-update banner; failed requests back off. Check for updates makes a manual request. Open official download goes to the release page; you download the APK and approve Android's installation. Near does not download or install APKs automatically, and update prompts stay out of the camera and floating reader.
 
-**Already using public 1.1?** Install 1.2 once manually to gain voice-follow and the update checker. Keep the app installed and install the new APK over it to retain scripts. Older versions cannot receive these new update notifications retroactively. The APK is about **90 MB** because it includes the offline English speech model.
+**Already using public 1.1 or 1.2?** Keep the app installed and install the new 2.0.0 APK over it to retain all your scripts. The APK is now under **10 MB**.
 
 Select text in another app and choose **Share → Near**. Review it, edit its title, and tap Save as new script. Cancel leaves the library untouched. Plain text up to 100,000 characters is supported; a shared URL stays a URL and is never fetched automatically.
 
@@ -73,6 +78,7 @@ The tutorial describes the original 1.0 implementation. [The 1.1 update notes](d
 | 1.0 | Local script library, import/export, adjustable text and pace, floating reader, countdown and manual seeking | Java Android Views, ScriptStore preferences, custom ReaderView, frame-timed ScrollSession, and a visible foreground overlay service |
 | 1.1 | Built-in camera, clean saved video, playback/sharing, separate panel and letter opacity, Share → Near | CameraX PreviewView behind the reader and a separate VideoCapture stream; MediaStore/FileProvider output; editable incoming plain-text review creates a new library entry |
 | 1.2 | Offline English voice-follow and update discovery/alerts | Bundled Vosk recognition feeds ScriptMatcher and reader line positions; HTTPS GitHub release metadata feeds a native Updates screen, editor notice, and opted-in JobScheduler notifications |
+| 2.0 | Warm Material 3 redesign, camera-level studio controls, takes per script, quick retake, sections, remote keys, mirror/eye-line; removed Vosk voice-follow (~9.6 MB APK) | `CameraOverlayView` (grid, safe zones, horizon level, focus reticle, fill-light, live audio meter), `AudioLevelMeter`, `TakeStore`, `ScriptSections`, upgraded `CameraActivity`, `ReviewActivity`, and `ReaderView` |
 
 ### Voice-follow implementation
 
@@ -90,7 +96,7 @@ Android's JobScheduler runs a persisted, network-required daily job only when up
 
 ## Build from source
 
-Stack: Java 17, Android views, Material Components 1.13.0, AppCompat 1.7.1, CameraX 1.6.2, Vosk Android 0.3.75, JNA 5.18.1, Gradle 8.13, Android Gradle Plugin 8.13.0, compile/target SDK 36, min SDK 26. Android JobScheduler handles background checks. No custom backend or API keys.
+Stack: Java 17, Android views, Material Components 1.13.0, AppCompat 1.7.1, CameraX 1.6.2, Gradle 8.13, Android Gradle Plugin 8.13.0, compile/target SDK 36, min SDK 26. Android JobScheduler handles background checks. No custom backend or API keys.
 
 On Windows with PowerShell 7:
 

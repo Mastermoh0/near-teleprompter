@@ -1,14 +1,15 @@
 <resources>
-    <color name="near_primary">#286341</color>
+    <color name="near_primary">#2A5E42</color>
     <color name="near_on_primary">#FFFFFF</color>
-    <color name="near_container">#D6ECDC</color>
-    <color name="near_on_container">#112D1C</color>
-    <color name="near_surface">#F7F8F2</color>
-    <color name="near_surface_variant">#E7EAE1</color>
-    <color name="near_on_surface">#1B211B</color>
-    <color name="near_secondary">#505D52</color>
-    <color name="near_outline">#707B70</color>
-    <color name="near_reader">#111713</color>
-    <color name="near_reader_text">#F5F8F2</color>
-    <color name="near_accent">#B4EDC4</color>
+    <color name="near_container">#D8EAD9</color>
+    <color name="near_on_container">#112B1D</color>
+    <color name="near_surface">#F8F6F1</color>
+    <color name="near_surface_variant">#EDE8DF</color>
+    <color name="near_on_surface">#1D1B18</color>
+    <color name="near_secondary">#5C574F</color>
+    <color name="near_outline">#857F75</color>
+    <color name="near_reader">#141310</color>
+    <color name="near_reader_text">#F4F1EA</color>
+    <color name="near_accent">#A9D9B6</color>
+    <color name="near_amber">#C48A3B</color>
 </resources>

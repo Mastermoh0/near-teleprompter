@@ -31,6 +31,8 @@ public final class ReaderView extends View {
     private String countdown;
     private int measurePercent = 100;
     private boolean cameraAppearance;
+    private boolean eyeLineBand = true;
+    private boolean mirrored;
 
     public ReaderView(Context context) { this(context, null); }
     public ReaderView(Context context, AttributeSet attrs) {
@@ -51,6 +53,8 @@ public final class ReaderView extends View {
     void setMeasurePercent(int value) { measurePercent = value; rebuild(); }
     void setOffset(float value) { offset = value; invalidate(); }
     void setCountdown(String value) { countdown = value; invalidate(); }
+    void setEyeLineBand(boolean enabled) { if (eyeLineBand != enabled) { eyeLineBand = enabled; invalidate(); } }
+    void setMirrored(boolean enabled) { if (mirrored != enabled) { mirrored = enabled; invalidate(); } }
     void setCameraAppearance(int textOpacity) {
         cameraAppearance = true;
         setBackgroundColor(Color.TRANSPARENT);
@@ -58,8 +62,8 @@ public final class ReaderView extends View {
         invalidate();
     }
     float maxOffset() { return layout == null ? 0 : layout.getLineTop(layout.getLineCount() - 1); }
-    float offsetForCharacter(int character) { return layout==null ? 0 : layout.getLineTop(layout.getLineForOffset(Math.max(0,Math.min(text.length(),character)))); }
-    int characterForOffset(float position) { return layout==null ? 0 : layout.getLineStart(layout.getLineForVertical(Math.max(0,Math.round(position)))); }
+    float offsetForCharacter(int character) { return layout == null ? 0 : layout.getLineTop(layout.getLineForOffset(Math.max(0, Math.min(text.length(), character)))); }
+    int characterForOffset(float position) { return layout == null ? 0 : layout.getLineStart(layout.getLineForVertical(Math.max(0, Math.round(position)))); }
     float pixelsPerSecond(int pace) {
         if (layout == null) return 0;
         int words = ScrollSession.wordCount(text);
@@ -87,9 +91,16 @@ public final class ReaderView extends View {
         if (layout == null) return;
         float left = (getWidth() - layout.getWidth()) / 2f;
         paint.setShader(null);
-        paint.setColor(Color.rgb(31, 48, 36));
-        if (!cameraAppearance) canvas.drawRoundRect(left - dp(8), dp(12), left + layout.getWidth() + dp(8), dp(12) + lineHeight(), dp(8), dp(8), paint);
+        if (eyeLineBand) {
+            paint.setColor(cameraAppearance ? Color.argb(68, 169, 217, 182) : Color.rgb(34, 46, 37));
+            float bandTop = dp(12);
+            float bandBottom = bandTop + lineHeight();
+            canvas.drawRoundRect(left - dp(10), bandTop, left + layout.getWidth() + dp(10), bandBottom, dp(8), dp(8), paint);
+            paint.setColor(getContext().getColor(R.color.near_accent));
+            canvas.drawRoundRect(left - dp(10), bandTop + dp(4), left - dp(7), bandBottom - dp(4), dp(2), dp(2), paint);
+        }
         canvas.save();
+        if (mirrored) canvas.scale(-1f, 1f, getWidth() / 2f, 0f);
         canvas.clipRect(0, dp(12), getWidth(), getHeight());
         canvas.translate(left, dp(12) - offset);
         layout.draw(canvas);
@@ -98,9 +109,12 @@ public final class ReaderView extends View {
         if (!cameraAppearance) canvas.drawRect(0, getHeight() - dp(44), getWidth(), getHeight(), paint);
         paint.setShader(null);
         if (countdown != null) {
-            paint.setColor(Color.argb(238,17,23,19)); canvas.drawRect(0,0,getWidth(),getHeight(),paint);
+            paint.setColor(Color.argb(232, 20, 19, 16)); canvas.drawRect(0, 0, getWidth(), getHeight(), paint);
             paint.setColor(getContext().getColor(R.color.near_accent)); paint.setTextSize(dp(54)); paint.setTextAlign(Paint.Align.CENTER);
-            canvas.drawText(countdown, getWidth()/2f, getHeight()/2f - (paint.ascent()+paint.descent())/2, paint);
+            canvas.save();
+            if (mirrored) canvas.scale(-1f, 1f, getWidth() / 2f, 0f);
+            canvas.drawText(countdown, getWidth() / 2f, getHeight() / 2f - (paint.ascent() + paint.descent()) / 2, paint);
+            canvas.restore();
             paint.setTextAlign(Paint.Align.LEFT);
         }
     }

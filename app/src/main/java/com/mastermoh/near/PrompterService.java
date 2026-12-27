@@ -107,6 +107,8 @@ public final class PrompterService extends Service {
             if (window == null) createWindow();
             session.restart();
             reader.setScript(text, settings.textSize());
+            reader.setEyeLineBand(settings.eyeLine());
+            reader.setMirrored(settings.mirror());
             reader.setOffset(0);
             updateGeometry(false);
             running = true;
@@ -137,8 +139,8 @@ public final class PrompterService extends Service {
     }
     private void createWindow() {
         window = new LinearLayout(this); window.setOrientation(LinearLayout.VERTICAL);
-        GradientDrawable background = new GradientDrawable(); background.setColor(Color.rgb(17,23,19)); background.setCornerRadius(dp(18));
-        background.setStroke(dp(1), Color.rgb(63,79,67)); window.setBackground(background); window.setClipToOutline(true); window.setElevation(dp(6));
+        GradientDrawable background = new GradientDrawable(); background.setColor(Color.rgb(20,19,16)); background.setCornerRadius(dp(18));
+        background.setStroke(dp(1), Color.rgb(66,62,54)); window.setBackground(background); window.setClipToOutline(true); window.setElevation(dp(6));
 
         LinearLayout header = row();
         status = label("Ready", 12); status.setPadding(dp(14),0,dp(8),0);

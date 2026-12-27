@@ -2,114 +2,156 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical" android:background="?attr/colorSurface">
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
         android:paddingStart="8dp" android:paddingEnd="8dp" app:title="@string/app_title" />
     <ScrollView android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
         android:fillViewport="true" android:clipToPadding="false">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="vertical" android:paddingStart="24dp" android:paddingEnd="24dp" android:paddingBottom="32dp">
+            android:orientation="vertical" android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingBottom="28dp">
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:text="@string/subtitle" android:textAppearance="?attr/textAppearanceHeadlineSmall"
-                android:textColor="?attr/colorOnSurface" android:layout_marginTop="12dp" />
+                android:textColor="?attr/colorOnSurface" android:layout_marginTop="4dp" />
             <TextView android:id="@+id/save_status" style="@style/Near.Caption"
-                android:layout_marginTop="8dp" android:text="@string/local_save" />
+                android:layout_marginTop="4dp" android:text="@string/local_save" />
             <com.google.android.material.button.MaterialButton android:id="@+id/updates_banner"
-                style="@style/Widget.Material3.Button.TextButton" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:minHeight="48dp" android:layout_marginTop="8dp"
+                style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:minHeight="48dp" android:layout_marginTop="12dp"
                 android:visibility="gone" android:text="@string/get_update_alerts" />
 
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="24dp">
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                    android:text="@string/script" android:textAppearance="?attr/textAppearanceTitleMedium" />
-                <com.google.android.material.button.MaterialButton android:id="@+id/library"
-                    style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content"
-                    android:layout_height="48dp" android:text="@string/library" />
-            </LinearLayout>
-            <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:hint="@string/title_hint" style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
-                <com.google.android.material.textfield.TextInputEditText android:id="@+id/script_title"
-                    android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textCapSentences"
-                    android:maxLines="1" android:maxLength="80" android:imeOptions="actionNext" />
-            </com.google.android.material.textfield.TextInputLayout>
-            <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="12dp" android:hint="@string/body_hint"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox" app:hintEnabled="false">
-                <com.google.android.material.textfield.TextInputEditText android:id="@+id/script_body"
-                    android:layout_width="match_parent" android:layout_height="240dp" android:gravity="top|start"
-                    android:hint="@string/body_hint" android:inputType="textMultiLine|textCapSentences"
-                    android:textSize="17sp" android:lineSpacingExtra="4dp" android:scrollbars="vertical"
-                    android:padding="16dp" android:maxLength="100000" android:importantForAutofill="no" />
-            </com.google.android.material.textfield.TextInputLayout>
-            <TextView android:id="@+id/script_stats" style="@style/Near.Caption" android:layout_marginTop="8dp" />
-
-            <TextView style="@style/Near.Section" android:text="@string/preview" />
-            <com.mastermoh.near.ReaderView android:id="@+id/reader_preview"
-                android:layout_width="match_parent" android:layout_height="156dp"
-                android:contentDescription="@string/preview" />
-            <TextView style="@style/Near.Caption" android:layout_marginTop="8dp" android:text="@string/preview_hint" />
-
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:orientation="horizontal" android:layout_marginTop="28dp" android:gravity="center_vertical">
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                    android:text="@string/text_size" android:textAppearance="?attr/textAppearanceTitleMedium" />
-                <TextView android:id="@+id/size_value" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textAppearance="?attr/textAppearanceLabelLarge" android:textColor="?attr/colorPrimary" />
-            </LinearLayout>
-            <com.google.android.material.slider.Slider android:id="@+id/text_size"
-                android:layout_width="match_parent" android:layout_height="48dp"
-                android:contentDescription="@string/text_size" android:valueFrom="18" android:valueTo="42" android:stepSize="1" />
-
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:orientation="horizontal" android:layout_marginTop="16dp" android:gravity="center_vertical">
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                    android:text="@string/speed" android:textAppearance="?attr/textAppearanceTitleMedium" />
-                <TextView android:id="@+id/speed_value" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textAppearance="?attr/textAppearanceLabelLarge" android:textColor="?attr/colorPrimary" />
-            </LinearLayout>
-            <com.google.android.material.slider.Slider android:id="@+id/pace"
-                android:layout_width="match_parent" android:layout_height="48dp"
-                android:contentDescription="@string/speed" android:valueFrom="60" android:valueTo="220" android:stepSize="5" />
-            <TextView style="@style/Near.Caption" android:text="@string/speed_hint" />
-
-            <TextView style="@style/Near.Section" android:text="@string/width" />
-            <com.google.android.material.button.MaterialButtonToggleGroup android:id="@+id/width_group"
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent" android:layout_height="wrap_content"
-                app:singleSelection="true" app:selectionRequired="true">
-                <com.google.android.material.button.MaterialButton android:id="@+id/width_narrow"
-                    style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp"
-                    android:layout_height="wrap_content" android:layout_weight="1" android:minHeight="48dp" android:text="@string/narrow" />
-                <com.google.android.material.button.MaterialButton android:id="@+id/width_medium"
-                    style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp"
-                    android:layout_height="wrap_content" android:layout_weight="1" android:minHeight="48dp" android:text="@string/medium" />
-                <com.google.android.material.button.MaterialButton android:id="@+id/width_wide"
-                    style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp"
-                    android:layout_height="wrap_content" android:layout_weight="1" android:minHeight="48dp" android:text="@string/wide" />
-            </com.google.android.material.button.MaterialButtonToggleGroup>
+                android:layout_marginTop="16dp" app:cardCornerRadius="20dp" app:cardElevation="0dp"
+                app:strokeWidth="0dp" app:cardBackgroundColor="?attr/colorSurfaceContainer">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="16dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                            android:text="@string/script" android:textAppearance="?attr/textAppearanceTitleMedium" />
+                        <com.google.android.material.button.MaterialButton android:id="@+id/script_takes"
+                            style="@style/Widget.Material3.Button.TonalButton" android:layout_width="wrap_content"
+                            android:layout_height="40dp" android:layout_marginEnd="6dp" android:visibility="gone"
+                            android:text="@string/review_title" />
+                        <com.google.android.material.button.MaterialButton android:id="@+id/library"
+                            style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content"
+                            android:layout_height="44dp" android:text="@string/library" />
+                    </LinearLayout>
+                    <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp" android:hint="@string/title_hint"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox" app:boxBackgroundColor="?attr/colorSurface">
+                        <com.google.android.material.textfield.TextInputEditText android:id="@+id/script_title"
+                            android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textCapSentences"
+                            android:maxLines="1" android:maxLength="80" android:imeOptions="actionNext" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                    <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp" android:hint="@string/body_hint"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox" app:hintEnabled="false"
+                        app:boxBackgroundColor="?attr/colorSurface">
+                        <com.google.android.material.textfield.TextInputEditText android:id="@+id/script_body"
+                            android:layout_width="match_parent" android:layout_height="220dp" android:gravity="top|start"
+                            android:hint="@string/body_hint" android:inputType="textMultiLine|textCapSentences"
+                            android:textSize="16sp" android:lineSpacingExtra="4dp" android:scrollbars="vertical"
+                            android:padding="14dp" android:maxLength="100000" android:importantForAutofill="no" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                    <TextView android:id="@+id/script_stats" style="@style/Near.Caption" android:layout_marginTop="8dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-            <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/countdown"
-                android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp"
-                android:layout_marginTop="20dp" android:text="@string/countdown" />
-            <TextView style="@style/Near.Caption" android:text="@string/countdown_hint" />
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="14dp" app:cardCornerRadius="20dp" app:cardElevation="0dp"
+                app:strokeWidth="0dp" app:cardBackgroundColor="?attr/colorSurfaceContainer">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="16dp">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="@string/preview" android:textAppearance="?attr/textAppearanceTitleMedium"
+                        android:layout_marginBottom="10dp" />
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        app:cardCornerRadius="14dp" app:cardElevation="0dp" app:strokeWidth="0dp">
+                        <com.mastermoh.near.ReaderView android:id="@+id/reader_preview"
+                            android:layout_width="match_parent" android:layout_height="148dp"
+                            android:contentDescription="@string/preview" />
+                    </com.google.android.material.card.MaterialCardView>
+                    <TextView style="@style/Near.Caption" android:layout_marginTop="8dp" android:text="@string/preview_hint" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="14dp" app:cardCornerRadius="20dp" app:cardElevation="0dp"
+                app:strokeWidth="0dp" app:cardBackgroundColor="?attr/colorSurfaceContainer">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="16dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                            android:text="@string/text_size" android:textAppearance="?attr/textAppearanceTitleMedium" />
+                        <TextView android:id="@+id/size_value" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:textAppearance="?attr/textAppearanceLabelLarge" android:textColor="?attr/colorPrimary" />
+                    </LinearLayout>
+                    <com.google.android.material.slider.Slider android:id="@+id/text_size"
+                        android:layout_width="match_parent" android:layout_height="44dp"
+                        android:contentDescription="@string/text_size" android:valueFrom="18" android:valueTo="42" android:stepSize="1" />
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:layout_marginTop="10dp" android:gravity="center_vertical">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                            android:text="@string/speed" android:textAppearance="?attr/textAppearanceTitleMedium" />
+                        <TextView android:id="@+id/speed_value" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:textAppearance="?attr/textAppearanceLabelLarge" android:textColor="?attr/colorPrimary" />
+                    </LinearLayout>
+                    <com.google.android.material.slider.Slider android:id="@+id/pace"
+                        android:layout_width="match_parent" android:layout_height="44dp"
+                        android:contentDescription="@string/speed" android:valueFrom="60" android:valueTo="220" android:stepSize="5" />
+                    <TextView style="@style/Near.Caption" android:text="@string/speed_hint" />
+
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp" android:layout_marginBottom="8dp"
+                        android:text="@string/width" android:textAppearance="?attr/textAppearanceTitleMedium" />
+                    <com.google.android.material.button.MaterialButtonToggleGroup android:id="@+id/width_group"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        app:singleSelection="true" app:selectionRequired="true">
+                        <com.google.android.material.button.MaterialButton android:id="@+id/width_narrow"
+                            style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp"
+                            android:layout_height="wrap_content" android:layout_weight="1" android:minHeight="44dp" android:text="@string/narrow" />
+                        <com.google.android.material.button.MaterialButton android:id="@+id/width_medium"
+                            style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp"
+                            android:layout_height="wrap_content" android:layout_weight="1" android:minHeight="44dp" android:text="@string/medium" />
+                        <com.google.android.material.button.MaterialButton android:id="@+id/width_wide"
+                            style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp"
+                            android:layout_height="wrap_content" android:layout_weight="1" android:minHeight="44dp" android:text="@string/wide" />
+                    </com.google.android.material.button.MaterialButtonToggleGroup>
+
+                    <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/countdown"
+                        android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp"
+                        android:layout_marginTop="14dp" android:text="@string/countdown" />
+                    <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/eye_line_switch"
+                        android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp"
+                        android:text="@string/eye_line_band" />
+                    <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/mirror_switch"
+                        android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp"
+                        android:text="@string/mirror_mode" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
     </ScrollView>
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="vertical" android:paddingStart="24dp" android:paddingEnd="24dp"
-        android:paddingTop="8dp" android:paddingBottom="12dp" android:background="?attr/colorSurface">
+        android:orientation="vertical" android:paddingStart="20dp" android:paddingEnd="20dp"
+        android:paddingTop="10dp" android:paddingBottom="12dp" android:background="?attr/colorSurface">
         <com.google.android.material.button.MaterialButton android:id="@+id/record_in_near"
-            android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="54dp"
             android:text="@string/record_in_near" />
         <com.google.android.material.button.MaterialButton android:id="@+id/launch"
             style="@style/Widget.Material3.Button.OutlinedButton" android:layout_marginTop="8dp"
-            android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="46dp"
             android:text="@string/launch" />
         <com.google.android.material.button.MaterialButton android:id="@+id/close_reader"
             style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:minHeight="48dp" android:layout_marginTop="8dp"
+            android:layout_height="wrap_content" android:minHeight="46dp" android:layout_marginTop="8dp"
             android:text="@string/close_reader" android:visibility="gone" />
-        <TextView style="@style/Near.Caption" android:layout_marginTop="8dp" android:text="@string/launch_hint" />
+        <TextView style="@style/Near.Caption" android:layout_marginTop="6dp" android:text="@string/launch_hint" />
     </LinearLayout>
 </LinearLayout>
