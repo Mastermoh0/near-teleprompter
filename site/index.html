@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Near — Offline Android Teleprompter &amp; Camera Studio</title>
+  <meta name="description" content="Read your script close to the lens. Near 2.0 is an offline Android teleprompter and camera studio with framing guides, exposure lock, quick retake, and takes per script." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&family=Young+Serif&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="#top" aria-label="Near home">
+        <span class="mark-dot" aria-hidden="true"></span>
+        <span>Near</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#triptych">Showcase</a>
+        <a href="#live">Try live</a>
+        <a href="#studio">Studio</a>
+        <a href="#install">Install</a>
+      </nav>
+      <a class="btn btn-primary header-cta" href="https://github.com/Mastermoh0/near-teleprompter/releases/download/v2.0.0/near-teleprompter-2.0.0.apk">Download APK</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="frame hero-grid">
+        <div class="hero-copy">
+          <h1 class="reveal">Words closer to the lens.</h1>
+          <p class="lead reveal">
+            An offline Android teleprompter and camera studio built for creators. Keep your eyes locked on the lens with framing guides, exposure lock, and instant retakes in a 7.7&nbsp;MB app.
+          </p>
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary" href="https://github.com/Mastermoh0/near-teleprompter/releases/download/v2.0.0/near-teleprompter-2.0.0.apk">Download Near 2.0 APK</a>
+            <a class="btn btn-quiet" href="https://github.com/Mastermoh0/near-teleprompter">Browse source on GitHub</a>
+          </div>
+          <p class="meta-note reveal">Android 8.0+ · Signed APK (7.7 MB) · No account, no cloud, works offline</p>
+        </div>
+        <div class="hero-visual reveal">
+          <figure class="phone-frame phone-hero">
+            <img src="assets/camera-guides.png" alt="Near 2.0 camera studio showing the translucent script reader, rule-of-thirds grid, warm fill-light, zoom pills, and exposure slider" width="1080" height="2400" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scroll-linked Zoom-Out Three-Phone Showcase (Apple HomeView zoom-scroll + 3-phone triptych) -->
+    <section id="triptych" class="zoom-stage" aria-labelledby="triptych-heading">
+      <div class="zoom-sticky">
+        <div class="frame zoom-header">
+          <h2 id="triptych-heading" class="reveal">Write, frame, and dial in every take</h2>
+          <p class="section-sub reveal">Warm Material 3 light mode for writing scripts, obsidian studio mode for filming, and every camera control one thumb away.</p>
+        </div>
+        <div class="triptych-viewport" data-zoom-stage>
+          <div class="triptych-track">
+            <figure class="phone-frame phone-side phone-left" data-phone-left>
+              <img src="assets/editor-light.png" alt="Near 2.0 warm Material 3 light mode script editor with word count and duration estimate" width="1080" height="2400" loading="lazy" />
+              <figcaption>Warm script editor</figcaption>
+            </figure>
+            <figure class="phone-frame phone-center" data-phone-center>
+              <img src="assets/camera-guides.png" alt="Near 2.0 live studio camera with framing grid, warm soft fill-light, zoom presets, and exposure lock" width="1080" height="2400" loading="lazy" />
+              <figcaption>Camera studio &amp; guides</figcaption>
+            </figure>
+            <figure class="phone-frame phone-side phone-right" data-phone-right>
+              <img src="assets/camera-settings.png" alt="Near 2.0 studio and reader settings sheet with opacity sliders, eye-line band, mirror mode, and safe zones" width="1080" height="2400" loading="lazy" />
+              <figcaption>Reader &amp; camera tools</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- One Live Thing: Interactive Teleprompter -->
+    <section id="live" class="live-section" aria-labelledby="live-heading">
+      <div class="frame">
+        <div class="live-head">
+          <h2 id="live-heading" class="reveal">Try the reader right now</h2>
+          <p class="section-sub reveal">Edit the script, set your natural speaking pace, and press Play. Toggle the eye-line focus band or mirror text for a glass rig.</p>
+        </div>
+        <div class="live-workbench">
+          <div class="live-controls-col reveal">
+            <label class="field-label" for="live-script">Your script</label>
+            <textarea id="live-script" class="script-input" rows="7" spellcheck="true"># Intro
+Take a breath. Look straight into the lens.
+
+Near keeps your lines right below the front camera so your eyes stay steady while you speak.
+
+# Studio tools
+Lock exposure before you start, frame with 9:16 safe zones, and tap Retake whenever you stumble on a line.</textarea>
+
+            <div class="slider-row">
+              <div class="slider-meta">
+                <label for="live-pace">Reading pace</label>
+                <span id="live-pace-val" class="tabular">125 wpm</span>
+              </div>
+              <input id="live-pace" type="range" min="60" max="220" step="5" value="125" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-meta">
+                <label for="live-size">Text size</label>
+                <span id="live-size-val" class="tabular">28 px</span>
+              </div>
+              <input id="live-size" type="range" min="18" max="42" step="1" value="28" />
+            </div>
+
+            <div class="toggle-row">
+              <label class="toggle-chip">
+                <input id="live-eyeline" type="checkbox" checked />
+                <span>Eye-line band</span>
+              </label>
+              <label class="toggle-chip">
+                <input id="live-mirror" type="checkbox" />
+                <span>Mirror text</span>
+              </label>
+            </div>
+
+            <p id="live-stats" class="live-stats tabular">46 words · ~0:22 · 2 sections</p>
+          </div>
+
+          <div class="live-reader-col reveal" data-ui>
+            <div class="reader-shell">
+              <div class="reader-bar">
+                <span class="lens-dot" aria-hidden="true"></span>
+                <span id="live-status" class="reader-state">Ready · 125 wpm</span>
+                <div class="reader-btns">
+                  <button id="live-restart" class="reader-btn" type="button">Restart</button>
+                  <button id="live-play" class="reader-btn reader-btn-primary" type="button">Play</button>
+                </div>
+              </div>
+              <div id="live-viewport" class="reader-viewport" tabindex="0" aria-label="Live teleprompter preview">
+                <div id="live-band" class="reader-band" aria-hidden="true"></div>
+                <div id="live-content" class="reader-content"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Split Stage: Studio Features with Sticky Visual -->
+    <section id="studio" class="split-section" aria-labelledby="studio-heading">
+      <div class="frame split-grid">
+        <div class="split-copy">
+          <h2 id="studio-heading" class="reveal">Built for real takes, not demos</h2>
+
+          <article class="feature-chapter reveal" data-stage-img="assets/camera-guides.png" data-stage-alt="Near camera studio with framing grid, fill-light, zoom presets, and exposure lock">
+            <h3>Lock exposure, frame cleanly</h3>
+            <p>Tap anywhere on the preview to focus, or long-press to lock AE/AF so lighting never pumps mid-sentence. Dial in brightness with the EV slider, switch between 0.7x, 1x, and 2x zoom presets, and toggle rule-of-thirds, 9:16 or 16:9 safe zones, horizon level, and a soft front fill-light.</p>
+          </article>
+
+          <article class="feature-chapter reveal" data-stage-img="assets/camera-settings.png" data-stage-alt="Near studio settings sheet with opacity sliders, eye-line band, mirror mode, and 60fps toggle">
+            <h3>Control every pixel of the reader</h3>
+            <p>Set background and letter opacity independently so you can judge framing right through the words. Enable 4K or 60fps recording with video stabilization where supported, turn on the eye-line focus band, or mirror the text for a physical beam-splitter rig.</p>
+          </article>
+
+          <article class="feature-chapter reveal" data-stage-img="assets/editor-scrolled.png" data-stage-alt="Near editor reader preview and text size, reading pace, and window width controls">
+            <h3>Quick retake, sections, and takes per script</h3>
+            <p>Stumble on a line? One tap on Retake discards the clip, rewinds to the top or your chosen # Heading section, and restarts the countdown. Every saved clip stays grouped under its script so you can replay, star favorites, delete duds, or share without digging through your gallery.</p>
+          </article>
+
+          <article class="feature-chapter reveal" data-stage-img="assets/editor-dark.png" data-stage-alt="Near warm dark mode script editor with Record in Near and Open over camera buttons">
+            <h3>Use Near’s camera or float over Pixel Camera</h3>
+            <p>Trigger scrolling and recording hands-free with volume keys or a Bluetooth shutter remote. Prefer your phone’s built-in camera app? Tap Open over camera to float Near’s reader right over Pixel Camera with full offline privacy.</p>
+          </article>
+        </div>
+
+        <div class="split-sticky-col">
+          <div class="split-sticky-inner">
+            <figure class="phone-frame phone-stage">
+              <img id="split-stage-img" src="assets/camera-guides.png" alt="Near camera studio with framing grid, fill-light, zoom presets, and exposure lock" width="1080" height="2400" loading="lazy" />
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install Section -->
+    <section id="install" class="install-section" aria-labelledby="install-heading">
+      <div class="frame">
+        <div class="install-head">
+          <h2 id="install-heading" class="reveal">Install on Android in under a minute</h2>
+          <p class="section-sub reveal">No Play Store account required. Signed with a consistent release key so future updates install cleanly over your existing scripts.</p>
+        </div>
+        <div class="install-columns">
+          <div class="install-block reveal">
+            <h3>Download the APK</h3>
+            <p>Grab the signed 7.7&nbsp;MB release directly from GitHub. Everything runs locally on your phone with zero analytics or background uploads.</p>
+          </div>
+          <div class="install-block reveal">
+            <h3>Open in Files</h3>
+            <p>Tap near-teleprompter-2.0.0.apk in Android Files and allow installation from your browser or file manager.</p>
+          </div>
+          <div class="install-block reveal">
+            <h3>Write and press Record</h3>
+            <p>Paste a script or share text from any app into Near. Film directly in Near Studio or float the reader over Pixel Camera.</p>
+          </div>
+        </div>
+        <div class="checksum-bar reveal">
+          <span>Release v2.0.0 · 7.7 MB · SHA-256</span>
+          <span class="checksum-hash tabular">236572c70230e5b1eef760791615a8187a79c65ef88898b9a4cc88b41ee4d1fa</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Dark Band CTA -->
+    <section class="closing-cta" aria-labelledby="cta-heading">
+      <div class="frame closing-inner">
+        <h2 id="cta-heading" class="reveal">Look straight into the lens on your next take.</h2>
+        <div class="closing-actions reveal">
+          <a class="btn btn-light" href="https://github.com/Mastermoh0/near-teleprompter/releases/download/v2.0.0/near-teleprompter-2.0.0.apk">Download Near 2.0.0 APK</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="frame footer-inner">
+      <div class="footer-brand">Near</div>
+      <div class="footer-links">
+        <a href="https://github.com/Mastermoh0/near-teleprompter/releases/tag/v2.0.0">Release notes (v2.0.0)</a>
+        <a href="https://github.com/Mastermoh0/near-teleprompter">GitHub repository</a>
+        <a href="https://github.com/Mastermoh0/near-teleprompter/blob/main/TUTORIAL.md">Build tutorial</a>
+        <a href="https://github.com/Mastermoh0/near-teleprompter/blob/main/README.md">Documentation</a>
+      </div>
+      <p class="footer-note">Built for offline Android video creators. Scripts and takes never leave your device.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
