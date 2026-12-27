@@ -128,7 +128,9 @@
     }
 
     function maxOffset() {
-      return Math.max(0, contentEl.scrollHeight - viewportEl.clientHeight);
+      const lineHeight = Math.round(Number(sizeEl.value) * 1.45);
+      // Scroll until the last line reaches the eye-line band at the top of the reader.
+      return Math.max(0, contentEl.scrollHeight - lineHeight);
     }
 
     function applyTransform() {
@@ -179,10 +181,11 @@
         const dt = Math.min(0.1, (now - lastTime) / 1000);
         const words = Math.max(1, countWords(scriptEl.value));
         const pace = Number(paceEl.value);
-        const pxPerSec = (contentEl.scrollHeight - 280) * pace / (words * 60);
-        offset = Math.min(maxOffset(), offset + dt * Math.max(24, pxPerSec));
+        const limit = maxOffset();
+        const pxPerSec = Math.max(28, (contentEl.scrollHeight * pace) / (words * 60));
+        offset = Math.min(limit, offset + dt * pxPerSec);
         applyTransform();
-        if (offset >= maxOffset()) {
+        if (offset >= limit) {
           playing = false;
           updateStatus();
           return;
@@ -192,18 +195,23 @@
       rafId = requestAnimationFrame(tick);
     }
 
-    playBtn.addEventListener('click', () => {
+    function togglePlay() {
+      const limit = maxOffset();
+      if (limit <= 0) return;
       if (playing) {
         playing = false;
         cancelAnimationFrame(rafId);
       } else {
-        if (offset >= maxOffset()) offset = 0;
+        if (offset >= limit) offset = 0;
         playing = true;
         lastTime = 0;
         rafId = requestAnimationFrame(tick);
       }
       updateStatus();
-    });
+    }
+
+    playBtn.addEventListener('click', togglePlay);
+    viewportEl.addEventListener('click', togglePlay);
 
     restartBtn.addEventListener('click', () => {
       playing = false;
