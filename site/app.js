@@ -182,7 +182,7 @@
         const words = Math.max(1, countWords(scriptEl.value));
         const pace = Number(paceEl.value);
         const limit = maxOffset();
-        const pxPerSec = Math.max(28, (contentEl.scrollHeight * pace) / (words * 60));
+        const pxPerSec = (contentEl.scrollHeight * pace) / (words * 60);
         offset = Math.min(limit, offset + dt * pxPerSec);
         applyTransform();
         if (offset >= limit) {
